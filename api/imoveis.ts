@@ -91,6 +91,10 @@ function sanitizeProperty(input: any, existing?: PropertyItem): PropertyItem {
     fotos,
     capaUrl,
     videoUrl: typeof input.videoUrl === 'string' ? input.videoUrl.trim() : existing?.videoUrl || '',
+    aceitaPet:
+      typeof input.aceitaPet === 'boolean'
+        ? input.aceitaPet
+        : existing?.aceitaPet,
     isSample: Boolean(input.isSample ?? existing?.isSample ?? false),
     createdAt: existing?.createdAt || now,
     updatedAt: now,

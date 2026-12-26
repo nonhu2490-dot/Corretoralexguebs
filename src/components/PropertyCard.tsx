@@ -74,12 +74,15 @@ export function PropertyCard({ property, index, onSelect }: PropertyCardProps) {
             <PhotoWatermark size="md" />
           </>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#EEF2F7] to-[#FFFFFF]">
+          <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#EEF2F7] via-[#F6F8FB] to-[#FFFFFF]">
             <span className="font-serif-editorial text-4xl text-[#B8934A] tabular-nums">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span className="mt-3 label-editorial text-[#526075]">
+            <span className="mt-3 label-editorial text-[#0F1F3A]">
               {property.bairro || property.cidade}
+            </span>
+            <span className="mt-2 text-xs text-[#526075]">
+              Galeria sob consulta
             </span>
           </div>
         )}

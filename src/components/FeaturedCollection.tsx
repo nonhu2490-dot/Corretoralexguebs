@@ -135,11 +135,12 @@ export function FeaturedCollection({
                     <PhotoWatermark size="md" />
                   </>
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#EEF2F7] to-white">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#EEF2F7] via-[#F6F8FB] to-white">
                     <span className="font-serif-editorial text-5xl text-[#B8934A] tabular-nums">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="mt-3 text-xs text-[#526075]">{neighborhood}</span>
+                    <span className="mt-3 label-editorial text-[#0F1F3A]">{neighborhood}</span>
+                    <span className="mt-2 text-xs text-[#526075]">Galeria sob consulta</span>
                   </div>
                 )}
               </div>

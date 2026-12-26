@@ -1,135 +1,45 @@
-import type { SVGProps } from 'react';
+import type { ImgHTMLAttributes } from 'react';
 
-interface BrandLogoMarkProps extends SVGProps<SVGSVGElement> {
+export const OFFICIAL_LOGO_URL = '/assets/logo-oficial.png';
+
+interface BrandLogoMarkProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   size?: number;
   animateStrokes?: boolean;
   variant?: 'dark' | 'watermark';
 }
 
 /**
- * Exclusive geometric AG architectural monogram inspired by Alex Guebs' official
- * Instagram identity: interlocking navy & champagne-gold architectural strokes,
- * clean wordmark "ALEX GUEBS" and subtle tagline "SEU IMÓVEL, SEU PADRÃO."
- * Completely transparent background with zero enclosing box.
+ * Official Alex Guébs transparent PNG logo (538×800 intrinsic ratio).
+ * Rendered with zero background, zero enclosing box, preserving full alpha transparency.
  */
 export function BrandLogoMark({
   size = 48,
-  animateStrokes = false,
+  animateStrokes: _animateStrokes = false,
   variant = 'dark',
   className = '',
+  style,
+  alt = 'Logo Alex Guébs Corretor de Imóveis',
   ...props
 }: BrandLogoMarkProps) {
-  const height = Math.round((size * 112) / 120);
   const isWatermark = variant === 'watermark';
-
-  const primaryStroke = isWatermark ? '#FFFFFF' : '#0F1F3A';
-  const secondaryStroke = isWatermark ? '#F3DFB4' : '#B8934A';
-  const royalFill = isWatermark ? '#FFFFFF' : '#1A3A6B';
-  const textPrimary = isWatermark ? '#FFFFFF' : '#0F1F3A';
-  const textMuted = isWatermark ? 'rgba(255,255,255,0.88)' : '#526075';
+  const width = Math.round((size * 538) / 800);
 
   return (
-    <svg
-      width={size}
-      height={height}
-      viewBox="0 0 120 112"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Logo Alex Guebs Corretor de Imóveis"
-      className={`bg-transparent overflow-visible ${className}`}
+    <img
+      src={OFFICIAL_LOGO_URL}
+      alt={alt}
+      width={width}
+      height={size}
+      draggable={false}
+      decoding="async"
+      style={{ height: `${size}px`, width: 'auto', ...style }}
+      className={`bg-transparent object-contain select-none ${
+        isWatermark
+          ? 'drop-shadow-[0_2px_12px_rgba(0,0,0,0.48)]'
+          : 'drop-shadow-[0_1px_2px_rgba(15,31,58,0.22)]'
+      } ${className}`}
       {...props}
-    >
-      {/* Architectural A + G geometric monogram */}
-      <path
-        d="M28 66 L54 14 L68 42"
-        stroke={primaryStroke}
-        strokeWidth="4.2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        className={animateStrokes ? 'logo-stroke' : undefined}
-      />
-      <path
-        d="M42 46 H74"
-        stroke={secondaryStroke}
-        strokeWidth="2.8"
-        strokeLinecap="square"
-        className={animateStrokes ? 'logo-stroke' : undefined}
-      />
-      {/* Vertical tower / G architectural wing */}
-      <path
-        d="M62 66 V22 L88 38 V66"
-        stroke={royalFill}
-        strokeWidth="3.6"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        className={animateStrokes ? 'logo-stroke' : undefined}
-      />
-      <path
-        d="M72 52 H92 V66"
-        stroke={secondaryStroke}
-        strokeWidth="2.6"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        className={animateStrokes ? 'logo-stroke' : undefined}
-      />
-      {/* Horizon ground hairline */}
-      <line
-        x1="18"
-        y1="72"
-        x2="102"
-        y2="72"
-        stroke={secondaryStroke}
-        strokeWidth="1.2"
-        strokeOpacity={isWatermark ? 0.78 : 0.7}
-      />
-
-      {/* Brand Wordmark */}
-      <text
-        x="60"
-        y="89"
-        textAnchor="middle"
-        fill={textPrimary}
-        style={{
-          fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
-          fontWeight: 800,
-          fontSize: '12.5px',
-          letterSpacing: '0.16em',
-        }}
-      >
-        ALEX GUEBS
-      </text>
-
-      {/* Subtle tagline matching IG avatar */}
-      <text
-        x="60"
-        y="101"
-        textAnchor="middle"
-        fill={textMuted}
-        style={{
-          fontFamily: "'Manrope', sans-serif",
-          fontWeight: 500,
-          fontSize: '5.5px',
-          letterSpacing: '0.16em',
-        }}
-      >
-        SEU IMÓVEL, SEU PADRÃO
-      </text>
-
-      <text
-        x="60"
-        y="110"
-        textAnchor="middle"
-        fill={secondaryStroke}
-        style={{
-          fontFamily: "'Manrope', sans-serif",
-          fontWeight: 600,
-          fontSize: '5.2px',
-          letterSpacing: '0.18em',
-        }}
-      >
-        CRECI 172.286
-      </text>
-    </svg>
+    />
   );
 }
 
@@ -139,21 +49,29 @@ interface PhotoWatermarkProps {
 }
 
 /**
- * Centered vector watermark overlay applied directly over property photography.
+ * Exclusive centered watermark using ONLY the official transparent Alex Guébs PNG logo.
  */
 export function PhotoWatermark({ size = 'md', className = '' }: PhotoWatermarkProps) {
-  const pixelSize = size === 'sm' ? 62 : size === 'lg' ? 168 : 108;
-  const opacityClass = size === 'sm' ? 'opacity-40' : size === 'lg' ? 'opacity-45' : 'opacity-42';
+  const sizeClass =
+    size === 'sm'
+      ? 'w-[42%] max-w-[82px] min-w-[44px] opacity-65'
+      : size === 'lg'
+        ? 'w-[28%] max-w-[210px] min-w-[120px] opacity-72'
+        : 'w-[34%] max-w-[140px] min-w-[78px] opacity-68';
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none absolute inset-0 z-10 flex items-center justify-center ${className}`}
+      className={`pointer-events-none select-none absolute inset-0 z-10 flex items-center justify-center bg-transparent ${className}`}
     >
-      <BrandLogoMark
-        variant="watermark"
-        size={pixelSize}
-        className={`${opacityClass} drop-shadow-[0_2px_14px_rgba(15,31,58,0.55)]`}
+      <img
+        src={OFFICIAL_LOGO_URL}
+        alt=""
+        width={538}
+        height={800}
+        draggable={false}
+        decoding="async"
+        className={`${sizeClass} h-auto max-h-[68%] object-contain bg-transparent drop-shadow-[0_2px_12px_rgba(0,0,0,0.48)]`}
       />
     </div>
   );

@@ -87,7 +87,7 @@ export function AboutAndFooter({ config, onOpenAdmin }: AboutAndFooterProps) {
               </div>
             ) : (
               <div className="relative w-full bg-[#F6F8FB] border border-[#E4EAF2] rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center text-center space-y-8 shadow-[0_14px_40px_rgba(15,31,58,0.05)]">
-                <BrandLogoMark size={200} className="w-44 sm:w-52 h-auto" />
+                <BrandLogoMark size={240} />
                 <p className="text-xs uppercase tracking-[0.2em] text-[#B8934A] font-medium">
                   Seu imóvel, seu padrão.
                 </p>
@@ -407,7 +407,7 @@ export function AboutAndFooter({ config, onOpenAdmin }: AboutAndFooterProps) {
       <footer className="bg-[#FFFFFF] border-t border-[#E4EAF2] py-12 px-5 sm:px-8 lg:px-12">
         <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <BrandLogoMark size={48} className="shrink-0" />
+            <BrandLogoMark size={56} className="shrink-0" />
             <div>
               <p className="font-serif-editorial text-2xl text-[#0F1F3A]">{config.nome}</p>
               <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-[#526075]">

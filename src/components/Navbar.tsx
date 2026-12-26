@@ -68,7 +68,7 @@ export function Navbar({ config, hasFeatured, hasDevelopments, onNavigateSection
             }}
             className="inline-flex items-center gap-2.5 font-serif-editorial text-2xl sm:text-[1.7rem] tracking-tight text-[#0F1F3A] whitespace-nowrap shrink-0"
           >
-            <BrandLogoMark size={34} className="shrink-0" />
+            <BrandLogoMark size={44} className="shrink-0" />
             <span>{config.nome}</span>
           </a>
 

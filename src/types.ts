@@ -58,6 +58,7 @@ export interface PropertyItem {
   fotos: string[];
   capaUrl: string;
   videoUrl: string;
+  aceitaPet?: boolean;
   isSample?: boolean;
   createdAt: string;
   updatedAt: string;

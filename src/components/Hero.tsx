@@ -300,9 +300,8 @@ export function Hero({ config, properties, ready, onExplore, onRequestVisit }: H
           >
             <div ref={logoFloatRef} className="select-none">
               <BrandLogoMark
-                size={isMobile ? 168 : 280}
-                animateStrokes
-                className="drop-shadow-[0_12px_28px_rgba(15,31,58,0.06)]"
+                size={isMobile ? 200 : 320}
+                className="drop-shadow-[0_10px_24px_rgba(15,31,58,0.14)]"
               />
             </div>
           </div>

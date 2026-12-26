@@ -15,6 +15,8 @@ import { SEED_IMOVEIS } from '../../src/seedImoveis.js';
 interface SeedState {
   imoveisSeededV1?: boolean;
   samplesSeededV2?: boolean;
+  realImoveisSeededV3?: boolean;
+  realImoveisSeededV4?: boolean;
 }
 
 const DEFAULT_CONFIG: BrokerConfig = {
@@ -224,51 +226,76 @@ export function isSampleProperty(item: PropertyItem): boolean {
 }
 
 function filterLegacyAndSamples(items: PropertyItem[]): PropertyItem[] {
-  const withoutLegacy = items.filter(
+  return items.filter(
     (item) =>
       !LEGACY_TRENA_PROPERTY_IDS.has(item.id) &&
+      !isSampleProperty(item) &&
       !String(item.descricao || '').toLowerCase().includes('trena imoveis') &&
       !String(item.descricao || '').toLowerCase().includes('trena imóveis')
   );
-  const hasRealProperty = withoutLegacy.some((item) => !isSampleProperty(item));
-  if (hasRealProperty) {
-    return withoutLegacy.filter((item) => !isSampleProperty(item));
+}
+
+function mergeSeedV4(existing: PropertyItem[]): PropertyItem[] {
+  const seedById = new Map(SEED_IMOVEIS.map((item) => [item.id, item]));
+  const seen = new Set<string>();
+  const merged = existing.map((item) => {
+    const updated = seedById.get(item.id);
+    if (!updated) return item;
+    seen.add(item.id);
+    // Preserve custom user photos on properties that don't have seed photos yet (e.g. real-002)
+    if (updated.fotos.length === 0 && item.fotos.length > 0) {
+      return { ...updated, fotos: item.fotos, capaUrl: item.capaUrl || item.fotos[0] };
+    }
+    return updated;
+  });
+  for (const seedItem of SEED_IMOVEIS) {
+    if (!seen.has(seedItem.id)) {
+      merged.push(seedItem);
+    }
   }
-  return withoutLegacy;
+  return merged.sort((a, b) => a.ordem - b.ordem);
 }
 
 export async function getImoveis(): Promise<PropertyItem[]> {
   if (hasBlobToken()) {
     const existing = await readJsonFromBlob<PropertyItem[]>('imoveis.json', SEED_IMOVEIS);
     const cleaned = Array.isArray(existing) ? filterLegacyAndSamples(existing) : [];
-    if (cleaned.length > 0) {
-      return cleaned;
-    }
     const seedState = await readSeedState();
-    if (!seedState.samplesSeededV2) {
-      await writeJsonToBlob('imoveis.json', 'imoveis.backup.json', SEED_IMOVEIS);
-      await writeSeedState({ ...seedState, imoveisSeededV1: true, samplesSeededV2: true });
-      return SEED_IMOVEIS;
+    if (!seedState.realImoveisSeededV4) {
+      const next = cleaned.length === 0 ? SEED_IMOVEIS : mergeSeedV4(cleaned);
+      await writeJsonToBlob('imoveis.json', 'imoveis.backup.json', next);
+      await writeSeedState({
+        ...seedState,
+        imoveisSeededV1: true,
+        samplesSeededV2: true,
+        realImoveisSeededV3: true,
+        realImoveisSeededV4: true,
+      });
+      return next;
     }
-    return [];
+    return cleaned;
   }
 
   const localItems = readJsonLocal<PropertyItem[]>('imoveis.json', SEED_IMOVEIS);
   const cleaned = Array.isArray(localItems) ? filterLegacyAndSamples(localItems) : [];
-  if (cleaned.length > 0) {
-    return cleaned;
-  }
   const seedState = await readSeedState();
-  if (!seedState.samplesSeededV2) {
+  if (!seedState.realImoveisSeededV4) {
+    const next = cleaned.length === 0 ? SEED_IMOVEIS : mergeSeedV4(cleaned);
     try {
-      writeJsonLocal('imoveis.json', 'imoveis.backup.json', SEED_IMOVEIS);
-      await writeSeedState({ ...seedState, imoveisSeededV1: true, samplesSeededV2: true });
+      writeJsonLocal('imoveis.json', 'imoveis.backup.json', next);
+      await writeSeedState({
+        ...seedState,
+        imoveisSeededV1: true,
+        samplesSeededV2: true,
+        realImoveisSeededV3: true,
+        realImoveisSeededV4: true,
+      });
     } catch {
-      // Ephemeral fallback still returns bundled seed items
+      // Ephemeral fallback still returns merged seed items
     }
-    return SEED_IMOVEIS;
+    return next;
   }
-  return [];
+  return cleaned;
 }
 
 export async function saveImoveis(items: PropertyItem[]): Promise<void> {
@@ -279,7 +306,12 @@ export async function saveImoveis(items: PropertyItem[]): Promise<void> {
   } else {
     writeJsonLocal('imoveis.json', 'imoveis.backup.json', sorted);
   }
-  await writeSeedState({ imoveisSeededV1: true, samplesSeededV2: true });
+  await writeSeedState({
+    imoveisSeededV1: true,
+    samplesSeededV2: true,
+    realImoveisSeededV3: true,
+    realImoveisSeededV4: true,
+  });
 }
 
 export async function getEmpreendimentos(): Promise<DevelopmentItem[]> {

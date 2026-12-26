@@ -519,6 +519,14 @@ export function DetailOverlay({
                           </span>
                         </div>
                       )}
+                      {typeof target.item.aceitaPet === 'boolean' && (
+                        <div>
+                          <span className="text-xs text-[#526075] block">Aceita pet</span>
+                          <span className="font-serif-editorial text-xl text-[#0F1F3A]">
+                            {target.item.aceitaPet ? 'Sim' : 'Não'}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}

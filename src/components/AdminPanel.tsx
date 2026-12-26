@@ -306,7 +306,7 @@ export function AdminPanel({ onClose, onDataChanged }: AdminPanelProps) {
       <div className="fixed inset-0 z-[85] bg-[#F6F8FB] overflow-y-auto flex flex-col">
         <div className="px-5 sm:px-8 h-20 flex items-center justify-between border-b border-[#E4EAF2] bg-[#FFFFFF]">
           <div className="inline-flex items-center gap-3">
-            <BrandLogoMark size={34} />
+            <BrandLogoMark size={42} />
             <span className="font-serif-editorial text-2xl text-[#0F1F3A]">
               Alex Guebs · Gestão
             </span>
@@ -327,7 +327,7 @@ export function AdminPanel({ onClose, onDataChanged }: AdminPanelProps) {
             className="w-full max-w-md bg-[#FFFFFF] border border-[#E4EAF2] rounded-2xl p-8 sm:p-10 space-y-6 shadow-[0_14px_40px_rgba(15,31,58,0.06)]"
           >
             <div className="flex items-center gap-4">
-              <BrandLogoMark size={48} />
+              <BrandLogoMark size={64} />
               <div>
                 <p className="label-editorial text-[#B8934A]">Acesso Restrito</p>
                 <h1 className="mt-1 font-serif-editorial text-4xl text-[#0F1F3A]">
@@ -390,7 +390,7 @@ export function AdminPanel({ onClose, onDataChanged }: AdminPanelProps) {
     <div className="fixed inset-0 z-[85] bg-[#F6F8FB] overflow-y-auto">
       <header className="sticky top-0 z-20 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E4EAF2] px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <BrandLogoMark size={38} />
+          <BrandLogoMark size={46} />
           <div>
             <p className="label-editorial text-[#B8934A]">
               Painel Administrativo ·{' '}
