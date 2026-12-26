@@ -6,4 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
-data/
+/data/uploads/
+/data/*.backup.json
+/data/seed-state.json

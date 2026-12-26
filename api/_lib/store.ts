@@ -10,7 +10,7 @@ import type {
   LeadItem,
   PropertyItem,
 } from '../../src/types.js';
-import { SEED_IMOVEIS } from '../../src/data/seedImoveis.js';
+import { SEED_IMOVEIS } from '../../src/seedImoveis.js';
 
 interface SeedState {
   imoveisSeededV1?: boolean;

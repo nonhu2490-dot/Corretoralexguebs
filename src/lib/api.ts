@@ -1,6 +1,6 @@
 import { INITIAL_ANALYTICS, INITIAL_CONFIG } from '../types';
 import type { AnalyticsData, BrokerConfig, DevelopmentItem, LeadItem, PropertyItem } from '../types';
-import { SEED_IMOVEIS } from '../data/seedImoveis';
+import { SEED_IMOVEIS } from '../seedImoveis';
 import { captureAttribution } from './tracking';
 
 export async function fetchPublicData(): Promise<{
